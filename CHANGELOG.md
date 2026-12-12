@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 (2026-12-12)
+
+- Power Automate: values that select a recipient (area, category, cost center) are validated against what the requester is authorized for. The approval example now takes the requester's area from an admin-maintained list and stops if the area on the request does not match.
+
 ## 1.2.1 (2026-12-12)
 
 - Power Automate: approvers and other recipients must come from an authorized source the requester cannot edit, or be validated against one; the worked example now reads approvers from an admin-maintained list and stops if none is found. Added to the rules, the approvals guidance and the review checklist.

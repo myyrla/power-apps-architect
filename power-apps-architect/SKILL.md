@@ -4,7 +4,7 @@ description: Builds complete Microsoft Power Apps canvas screens as paste-ready 
 license: MIT
 metadata:
   author: Myrla Rodrigues
-  version: 1.2.1
+  version: 1.2.2
 ---
 
 # Power Apps Architect

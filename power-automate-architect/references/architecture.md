@@ -69,7 +69,7 @@ A common, robust combination for request-and-approve processes: the app writes t
 - Approvers answer from Outlook, a Teams adaptive card or the Power Automate action center.
 - Approvals need a Dataverse database in the environment; in a non-default environment it is provisioned on first use, and the first person to run an approval flow there must be an environment admin.
 - A run, including pending approvals, can last at most 30 days; after that pending steps time out. Design reminders, escalation and what happens on timeout.
-- Take approvers from a source the requester cannot change (an approvers list only admins edit, a security group, the manager from the directory), or validate the address against it before sending; the flow's service connection would otherwise send to any address typed into the request.
+- Take approvers from a source the requester cannot change (an approvers list only admins edit, a security group, the manager from the directory), or validate the address against it before sending; the flow's service connection would otherwise send to any address typed into the request. Validate the values that select the approver too (area, category), against what the requester is authorized for.
 - Record the decision, the approver and the comments in the data source, not only in the run history, which is retained for 30 days.
 
 ## 6. Solutions, environments and identity
