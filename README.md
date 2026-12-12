@@ -66,11 +66,26 @@ The agent loads only `SKILL.md` when the skill triggers and reads a reference fi
 
 ## Install
 
-**Claude Code:** copy the `power-apps-architect` folder to `~/.claude/skills/` (all projects) or `.claude/skills/` inside a project.
+The skill is the `power-apps-architect` folder. Download `power-apps-architect.zip` from the [latest release](../../releases/latest), or clone this repository. It follows the open [Agent Skills](https://agentskills.io) format and contains only Markdown, so the same folder works on every platform below.
 
-**Claude apps:** download `power-apps-architect.zip` from the releases page and upload it as a custom skill, if your plan and organization allow custom skills.
+| Platform | How to install |
+|---|---|
+| Claude Code | Copy the folder to `~/.claude/skills/` (all projects) or `.claude/skills/` in a project |
+| Claude apps | Upload the zip as a custom skill, if your plan and organization allow it |
+| ChatGPT | Add the zip as a skill, where skills are available for your plan |
+| OpenAI Codex | Copy the folder to `~/.agents/skills/` or `.agents/skills/` in a project |
+| GitHub Copilot (VS Code agent mode, Copilot CLI, cloud agent) | Copy the folder to `.github/skills/` in a repository or `~/.copilot/skills/`; Copilot also reads `~/.claude/skills/` |
+| Microsoft 365 Copilot Chat | Upload the zip as a personal skill |
+| Copilot Studio | Open the agent, go to Build, then Skills, then Upload a skill, and choose the zip. Requires the new agent experience with an agent on the GitHub Copilot harness |
+| Other Agent Skills tools | Put the folder wherever the tool loads skills from |
 
-**Other tools that support Agent Skills:** place the folder wherever the tool loads skills from.
+Upload the zip rather than `SKILL.md` alone: the reference files and templates are what make the skill work.
+
+### What depends on the platform
+
+- **Reading the reference image** needs a model with vision and a place to attach images.
+- **Visual preview and file delivery** depend on the visual and file tools each platform offers; without them, the YAML comes back in the chat.
+- **When the skill triggers** is decided by each platform from the description, so test the same request (an image plus business rules) where you plan to use it.
 
 ## Getting the best results
 
