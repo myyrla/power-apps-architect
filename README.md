@@ -89,9 +89,23 @@ Upload the zip rather than `SKILL.md` alone: the reference files and templates a
 
 ## Getting the best results
 
-1. **Give it a sample from your own Studio.** Control versions vary between tenants. Select a control, right-click, *View code*, *Copy code*, and paste it in the chat. One sample per control family is enough.
-2. **Keep a project context file.** Start from `assets/project-context-template.md` with your data sources (internal column names), screens, globals and design tokens.
+1. **Give it a sample from your own Studio.** Control versions vary between tenants. Select a control, right-click, *View code*, *Copy code*, and paste it in the chat. One sample per control family is enough. Use a control from a blank test screen or sanitize its formulas first (see Data handling).
+2. **Keep a project context file.** Start from `assets/project-context-template.md` with your data sources, screens, globals and design tokens, using aliases for anything confidential.
 3. **Tell it the outcome of every paste.** "Pasted fine" or the exact error message both become evidence for the next answer.
+
+## Data handling
+
+The skill works from structure, not from data. Before sending anything to the agent, especially from a company app, remove or replace:
+
+- real people, e-mails, records and attachments;
+- tenant IDs, environment IDs, GUIDs, internal domains and URLs;
+- confidential names of lists, tables, columns, connections and flows;
+- logos, client names and any data visible in screenshots;
+- secrets, tokens, keys, connection strings and production exports.
+
+When the code needs internal names, use an **alias map**: keep a private table that maps fictitious names (`Requests`, `AuditLog`, `Status`) to the real ones, give the agent only the aliases, and swap them back before pasting. Check your organization's policy on sharing internal systems with AI tools before using real structure.
+
+The skill itself is instructed to ask only for structure, never for records or credentials, to avoid repeating sensitive values you paste by mistake, and to reproduce only the layout and style of screenshots, never their content.
 
 ## Contributing
 

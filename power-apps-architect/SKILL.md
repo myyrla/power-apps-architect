@@ -4,7 +4,7 @@ description: Builds complete Microsoft Power Apps canvas screens as paste-ready 
 license: MIT
 metadata:
   author: Myrla Rodrigues
-  version: 1.1.1
+  version: 1.1.2
 ---
 
 # Power Apps Architect
@@ -62,6 +62,16 @@ These exist because Power Apps fails quietly: a wrong property name, a guessed c
 6. **Security lives in the data source.** `Visible`, `DisplayMode`, hidden screens and role variables shape the interface; they do not authorize anything. Never put passwords, tokens or keys in formulas. Use fictitious data in demos unless the user authorizes real data.
 7. **Label maturity.** Say whether something is a local demo, prototype, MVP or production-oriented. A collection seeded in App.OnStart is not persistence.
 8. **Do not act outside the conversation.** No calls to external services, flows or environments while writing code, and no changes to apps, data or permissions without authorization.
+9. **Ask for the minimum data, and handle what arrives carefully.** Structure is enough to build and review: column names and types, control samples, screen names. Never ask for real records, exports, people, e-mails or credentials. Suggest fictitious aliases when the user hesitates to share internal names (see "Data handling" below). If the user pastes secrets, tokens, connection strings, tenant or environment IDs, personal data or real records, point it out once, do not repeat those values in your answer or in generated code, and use placeholders instead. When a reference image shows real data, people, logos or client names, reproduce the layout and style only, never that content.
+
+## Data handling
+
+Users often work on internal company apps, so help them share as little as possible:
+
+- Before they send material, remind them (briefly, once per conversation, when relevant) to remove or replace: real people, e-mails, records and attachments; tenant IDs, environment IDs, GUIDs, internal domains and URLs; confidential names of lists, tables, columns, connections and flows; logos, client names and data visible in screenshots; secrets, tokens, keys and production exports.
+- When internal names are needed for the code to work, offer an alias map: the user keeps a private table such as `Requests -> [real list name]` and the agent works only with the aliases; the user swaps them back before pasting, or keeps the aliases as display names.
+- Generated code uses placeholders for anything environment-specific (`"https://contoso.sharepoint.com/sites/demo"`, `"00000000-0000-0000-0000-000000000000"`) and says where the real value goes.
+- Sharing internal structure with an AI tool may require approval under the user's company policy; mention it when the user is clearly working on a corporate app and has not said it is approved.
 
 ### Validation ladder
 

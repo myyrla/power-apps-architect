@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (2026-12-12)
+
+- Data handling: the skill asks only for structure, never for records or credentials, does not repeat sensitive values pasted by mistake, uses placeholders for environment-specific values, and reproduces only the layout and style of screenshots.
+- README and project context template: what to remove before sharing, and an alias map for confidential names.
+
 ## 1.1.1 (2026-12-12)
 
 - README: install steps for Claude Code, Claude apps, ChatGPT, OpenAI Codex, GitHub Copilot, Microsoft 365 Copilot Chat and Copilot Studio, plus what depends on each platform.
