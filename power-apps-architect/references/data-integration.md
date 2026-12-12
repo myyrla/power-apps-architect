@@ -63,7 +63,7 @@ Do not reuse SharePoint structures for Dataverse: choices, lookups (relationship
 
 ## Power Automate
 
-Before calling a flow from the app, confirm: the real flow name, trigger type, inputs in order with types, response contract, permissions, licensing and expected duration. Handle success, failure, empty response, timeout and invalid data. Starting a flow is not the same as the flow succeeding. Never invent a flow's signature, and never run flows while writing code.
+Flows called from the app, the 120-second limit, the app-to-flow contract and the Power Fx call are covered in `flow-contract.md`. Never invent a flow's signature, and never run flows while writing code.
 
 ## Things to verify before relying on them
 

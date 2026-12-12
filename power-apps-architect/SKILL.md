@@ -1,10 +1,10 @@
 ---
 name: power-apps-architect
-description: Builds complete Microsoft Power Apps canvas screens as paste-ready Code View YAML (from images, mockups or specs), writes and debugs Power Fx, and runs technical code reviews with Markdown reports. Also covers app foundation (App.OnStart, App.Formulas, App.OnError, App.StartScreen), SharePoint and Dataverse data patterns, requirements and architecture. Use this skill whenever the user mentions Power Apps, Power Fx, canvas apps, Code View, pa.yaml, Patch, delegation, galleries or containers, wants a Power Apps screen built from an image or mockup, sends a screenshot of a system whose style they like and describes the app or its business rules, or reports a paste or formula error in Power Apps Studio, even if they do not name the skill.
+description: Builds complete Microsoft Power Apps canvas screens as paste-ready Code View YAML (from images, mockups or specs), writes and debugs Power Fx, and runs technical code reviews with Markdown reports. Also covers app foundation (App.OnStart, App.Formulas, App.OnError, App.StartScreen), SharePoint and Dataverse data patterns, the contract with Power Automate flows, requirements and architecture. Use this skill whenever the user mentions Power Apps, Power Fx, canvas apps, Code View, pa.yaml, Patch, delegation, galleries or containers, wants a Power Apps screen built from an image or mockup, sends a screenshot of a system whose style they like and describes the app or its business rules, or reports a paste or formula error in Power Apps Studio, even if they do not name the skill.
 license: MIT
 metadata:
   author: Myrla Rodrigues
-  version: 1.1.2
+  version: 1.2.0
 ---
 
 # Power Apps Architect
@@ -24,7 +24,8 @@ Pick the mode from the request and read only the reference file it needs. Answer
 | A new screen or component in YAML, an update to existing YAML, or a paste error | `references/yaml-code-view.md` (plus `references/ui-patterns.md` for layout) |
 | A review, audit, regression check or "is this ready for production?" | `references/code-review.md` |
 | Power Fx logic: CRUD, filters, validation, dates, errors, delegation | `references/power-fx.md` |
-| Anything touching SharePoint, Dataverse or Power Automate data | `references/data-integration.md` (with `references/power-fx.md`) |
+| Anything touching SharePoint or Dataverse data | `references/data-integration.md` (with `references/power-fx.md`) |
+| Anything the app cannot or should not do alone: e-mails, approvals, background or long-running work, other systems, elevated permissions | `references/flow-contract.md` |
 | App.OnStart, App.Formulas, App.OnError, App.StartScreen, design tokens, globals | `references/foundation.md` |
 | To scope a new app or feature, gather requirements | `references/requirements.md` |
 | To choose canvas vs model-driven, SharePoint vs Dataverse, screen map, components, state | `references/architecture.md` |
@@ -87,6 +88,15 @@ Users often work on internal company apps, so help them share as little as possi
 | PRODUCTION_VALIDATED | Validated under the project's production criteria |
 
 The levels are independent. Generated code normally leaves as STATIC_REVIEWED, possibly DOCS_CHECKED.
+
+## When the solution needs a flow
+
+Some requirements do not belong in the app: notifications, approvals, scheduled reminders, work that takes longer than a couple of minutes, calls to other systems, actions that need permissions the user does not have, or rules that must hold even when data changes outside the app. When you spot one:
+
+1. Say so, and decide with the user whether the app calls a flow or an event-driven flow reacts to the data (see `references/flow-contract.md`).
+2. Define the app-to-flow contract (inputs, outputs, mode, errors) before writing the screen, so the screen's formulas and states match it. Use `assets/app-flow-contract-template.md`.
+3. If the `power-automate-architect` skill is available, use it to design the flow itself. If it is not, deliver the contract, the Power Fx call and a short flow outline marked as pending design.
+4. In the screen, include the call with error handling, a busy state, and the messages the contract defines.
 
 ## Before generating a screen
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-12)
+
+- New skill `power-automate-architect`: whether something belongs in a flow, integration patterns, trigger catalog and trigger conditions, loop prevention, concurrency, flows called from Power Apps (V2 trigger, response, 120-second limit, asynchronous patterns, breaking changes), Try/Catch/Finally, retries, idempotency, logging, limits, performance, expressions, build specifications, reviews and testing.
+- `power-apps-architect`: new section and reference for when the app needs a flow, with the app-to-flow contract template and the Power Fx call; hands flow design to `power-automate-architect` when available.
+- README: both skills, structure, install, related Microsoft tools.
+
 ## 1.1.2 (2026-12-12)
 
 - Data handling: the skill asks only for structure, never for records or credentials, does not repeat sensitive values pasted by mistake, uses placeholders for environment-specific values, and reproduces only the layout and style of screenshots.
