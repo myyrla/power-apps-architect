@@ -19,7 +19,7 @@ Scopes plus Configure run after give a try/catch/finally structure:
 | Scope | Contains | Run after |
 |---|---|---|
 | Try | The actual work | (normal) |
-| Catch | Read the error, log it, notify, compensate if needed, respond to the caller with an error | Try has failed or has timed out |
+| Catch | Build a sanitized error record, log it, notify, compensate if needed, respond to the caller with an error | Try has failed or has timed out |
 | Finally | Clean-up that always runs (release a lock, update a status to a final value) | Catch is successful, has failed, is skipped or has timed out (so it runs in both paths) |
 
 End the Catch path with Terminate set to Failed (with a clear message) when the run should count as failed in monitoring; otherwise a handled failure shows as a successful run.
@@ -33,9 +33,21 @@ Inside Catch, filter the results of the Try scope to the actions that failed:
 - Filter array, From: `result('Try')`
 - Condition: `@equals(item()?['status'], 'Failed')` (add `TimedOut` with `or(...)` if needed)
 
-Useful fields of each item: `name` (action), `status`, `code`, `error` / `outputs` (message and details, which may contain data, so treat them as sensitive).
+Useful fields of each item: `name` (action), `status`, `code`. The `error` and `outputs` fields can contain record contents, e-mails, internal URLs and request bodies, so do not copy them anywhere.
 
-Do not send raw error bodies to end users or to wide distribution lists; log them and send a reference.
+**Sanitized error record (the standard for logs and notifications):**
+
+| Field | Source |
+|---|---|
+| Reference ID | `guid()` generated in Catch, also returned to the caller and shown to the user |
+| Flow and run link | `workflow()` (see section 5) |
+| Failed step | `name` of the failed action |
+| Error code | `code` / status code |
+| Error kind | Mapped by the flow: validation, permission, not found, throttling, timeout, unexpected |
+| Summary | A short text written by the flow, not copied from the error |
+| Record reference | The record ID, never its contents |
+
+Anyone who needs the full details opens the run through the link, where access is controlled by the flow's permissions; turn on secure inputs and outputs on actions that handle sensitive data so even the run history does not expose it.
 
 ## 3. Retry policy
 
@@ -66,7 +78,7 @@ https://make.powerautomate.com/environments/@{workflow()?['tags']?['environmentN
 
   Check the result once in a real run; Microsoft's guidance shows a variant that parses `workflow()` with Parse JSON first.
 
-- Log failures in a store the team monitors (a SharePoint list, a Dataverse table) with time, flow, run link, step, error code and a safe summary. Or send telemetry to Application Insights.
+- Log failures in a store the team monitors (a SharePoint list, a Dataverse table, Application Insights) using only the sanitized error record above. Restrict who can read the log, and keep it no longer than needed.
 - The service already e-mails flow owners about some failures (broken connections, throttling); do not rely on that alone for business-critical flows.
 - Avoid excessive custom logging: every action consumes requests and adds time.
 

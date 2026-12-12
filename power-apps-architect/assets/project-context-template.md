@@ -2,14 +2,7 @@
 
 Keep this file updated and give it to the agent at the start of each session. It is the source of truth; split it into separate files (REQUIREMENTS.md, ARCHITECTURE.md, DATA_MODEL.md, SCREEN_MAP.md, DESIGN_SYSTEM.md, APP_STATE.md, DECISIONS.md) when it grows.
 
-**Before sharing it:** this file describes structure, never data. Do not put real records, people, e-mails, tenant or environment IDs, internal URLs, secrets or tokens here. For confidential list, table, column, connection or flow names, use fictitious aliases and keep the real mapping in a separate private file that you never send to the agent. Check your organization's policy on sharing internal systems with AI tools.
-
-## Private alias map (keep this table OUT of what you send)
-
-| Alias used with the agent | Real name | Kind |
-|---|---|---|
-| Requests | ... | SharePoint list |
-| AuditLog | ... | SharePoint list |
+**Before sharing it:** this file describes structure, never data. Do not put real records, people, e-mails, tenant or environment IDs, internal URLs, secrets or tokens here. For confidential list, table, column, connection or flow names, write only fictitious aliases in this file. Keep the mapping from aliases to real names in a separate private file that you never send to the agent, and swap the names back yourself. Check your organization's policy on sharing internal systems with AI tools.
 
 ## Overview
 

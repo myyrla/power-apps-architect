@@ -51,7 +51,7 @@ Error handling around the response:
 
 - Put the work in a Try scope.
 - Respond with `status = ok` after Try succeeds.
-- In a Catch scope configured to run when Try fails or times out, respond with `status = error` and a safe message, log details, and end the run as Failed with Terminate so monitoring sees it.
+- In a Catch scope configured to run when Try fails or times out, respond with `status = error`, a safe message and a reference ID, log a sanitized error record (see `reliability.md`), and end the run as Failed with Terminate so monitoring sees it.
 
 Without the Catch response, the app receives a generic failure and the user sees no useful message.
 

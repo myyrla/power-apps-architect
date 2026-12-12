@@ -4,7 +4,7 @@ description: Builds complete Microsoft Power Apps canvas screens as paste-ready 
 license: MIT
 metadata:
   author: Myrla Rodrigues
-  version: 1.2.0
+  version: 1.2.1
 ---
 
 # Power Apps Architect
@@ -70,7 +70,7 @@ These exist because Power Apps fails quietly: a wrong property name, a guessed c
 Users often work on internal company apps, so help them share as little as possible:
 
 - Before they send material, remind them (briefly, once per conversation, when relevant) to remove or replace: real people, e-mails, records and attachments; tenant IDs, environment IDs, GUIDs, internal domains and URLs; confidential names of lists, tables, columns, connections and flows; logos, client names and data visible in screenshots; secrets, tokens, keys and production exports.
-- When internal names are needed for the code to work, offer an alias map: the user keeps a private table such as `Requests -> [real list name]` and the agent works only with the aliases; the user swaps them back before pasting, or keeps the aliases as display names.
+- When internal names are needed for the code to work, suggest aliases: the agent works only with fictitious names, and the user keeps the mapping to the real names in a separate private file that is never shared, swapping them back before pasting. Never ask to see that mapping.
 - Generated code uses placeholders for anything environment-specific (`"https://contoso.sharepoint.com/sites/demo"`, `"00000000-0000-0000-0000-000000000000"`) and says where the real value goes.
 - Sharing internal structure with an AI tool may require approval under the user's company policy; mention it when the user is clearly working on a corporate app and has not said it is approved.
 

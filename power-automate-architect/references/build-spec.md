@@ -43,12 +43,16 @@ Actions:
 1. Initialize variable `varRunLink` (String) with the run URL expression from `reliability.md`.
 2. Scope `Try`:
    1. `Update request status to In review` (SharePoint, Update item): ID `triggerOutputs()?['body/ID']`, Status `In review`. This moves the item out of the trigger condition, so the flow does not retrigger itself.
-   2. `Start approval` (Approvals, Start and wait for an approval): type Approve/Reject, first to respond; title `concat('Request ', triggerOutputs()?['body/ID'])`; assigned to `triggerOutputs()?['body/Approver/Email']`.
-   3. `Update request with decision` (SharePoint, Update item): Status `body('Start_approval')?['outcome']`, comments from the first response.
+   2. `Get authorized approver` (SharePoint, Get items on the `Approvers` list, maintained by administrators and not editable by requesters): Filter query `Area eq '@{triggerOutputs()?['body/Area/Value']}' and Active eq 1`, Top count 1.
+   3. `Check approver found` (Condition): `@greater(length(body('Get_authorized_approver')?['value']), 0)`. If false, go to the error path (Terminate as Failed with "No authorized approver for this area") so the request is never sent to an unvalidated address.
+   4. `Start approval` (Approvals, Start and wait for an approval): type Approve/Reject, first to respond; title `concat('Request ', triggerOutputs()?['body/ID'])`; assigned to `first(body('Get_authorized_approver')?['value'])?['Approver']?['Email']`. The details shown to the approver include only what the decision needs.
+   5. `Update request with decision` (SharePoint, Update item): Status `body('Start_approval')?['outcome']`, comments from the first response.
 3. Scope `Catch` (run after Try has failed or has timed out):
    1. `Filter failed actions` (Filter array) on `result('Try')`.
-   2. `Log failure` (SharePoint, Create item in the log list) with request ID, run link and failed action names.
+   2. `Log failure` (SharePoint, Create item in the log list, readable only by the support team) with a sanitized error record: reference ID, request ID, run link, failed action name, error code and a short summary written by the flow (see `reliability.md`).
    3. `Set request status to Error` (SharePoint, Update item).
    4. `Terminate as failed` (Terminate, Failed, message "Approval flow failed; see log").
 
-Assumptions: Status is a single-choice column with values Submitted, In review, Approved, Rejected, Error; Approver is a single-person column. Prerequisites: approvals available in the environment (Dataverse), service account with contribute rights on both lists.
+Why the approver comes from a separate list: the flow runs with a service account, so it would send whatever address is in the request. If requesters can edit an Approver field on their own item, they could route the approval, and the request details, to anyone. Approvers come from a source that requesters cannot change, or the address is validated against one (an Approvers list, a security group, the requester's manager from Office 365 Users) before anything is sent.
+
+Assumptions: Status is a single-choice column with values Submitted, In review, Approved, Rejected, Error; Area is a single-choice column; the Approvers list has Area, Approver (person) and Active (yes/no), and only administrators can edit it. Prerequisites: approvals available in the environment (Dataverse), service account with contribute rights on the requests and log lists and read rights on the Approvers list.

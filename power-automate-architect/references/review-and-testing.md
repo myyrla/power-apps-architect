@@ -36,6 +36,8 @@ For reviewing many flows at once from a solution export, Microsoft's Power CAT t
 - Connection identities appropriate; least privilege.
 - Premium connectors, HTTP and approvals flagged for licensing; DLP compatibility.
 - HTTP triggers authenticated.
+- Recipients of approvals, e-mails and shared data come from an authorized source, not from fields the requester can edit.
+- Logs and notifications contain only sanitized error records (reference ID, step, code, summary), never raw error bodies or record contents.
 
 **Performance**
 - Only relevant data retrieved; no nested loops; no Get inside loops; batch or data operations where possible.

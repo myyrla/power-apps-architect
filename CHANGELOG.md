@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 (2026-12-12)
+
+- Power Automate: approvers and other recipients must come from an authorized source the requester cannot edit, or be validated against one; the worked example now reads approvers from an admin-maintained list and stops if none is found. Added to the rules, the approvals guidance and the review checklist.
+- Both skills: logs and notifications use a sanitized error record (reference ID, step, error code, error kind, short summary, record ID), never raw error messages, request bodies or record contents.
+- Project context template: the alias mapping table was removed; the mapping to real names stays in a separate private file that is never shared.
+
 ## 1.2.0 (2026-12-12)
 
 - New skill `power-automate-architect`: whether something belongs in a flow, integration patterns, trigger catalog and trigger conditions, loop prevention, concurrency, flows called from Power Apps (V2 trigger, response, 120-second limit, asynchronous patterns, breaking changes), Try/Catch/Finally, retries, idempotency, logging, limits, performance, expressions, build specifications, reviews and testing.

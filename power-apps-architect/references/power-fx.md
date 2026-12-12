@@ -173,7 +173,7 @@ Tools: `IfError`, `IsError`, `IsBlankOrError`, `Error`, `Errors(source)`, `First
 - Do not continue dependent actions after a failed step.
 - Never show success before the result is confirmed.
 - Restore loading or disabled states after failure.
-- Do not show raw `FirstError.Message` to end users; log it, show a friendly message and a reference ID.
+- Do not show raw `FirstError.Message` to end users. Show a friendly message with a reference ID (`GUID()`), and record only a sanitized entry: reference ID, error kind, screen and action, and a short summary written by the app. Never write the raw message, record contents, e-mails or URLs to logs or traces, because logs are usually readable by more people than the data itself.
 - App.OnError observes; it neither prevents nor rolls back.
 
 ## 12. ForAll, Concurrent and concurrency
